@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bm45745"
+version = "1.0.0"
+description = "Ergebnisoffene astronomische Datierung der babylonischen Tafel BM 45745 (Sonnenfinsternis) mit JPL DE441"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "pandas>=2.0",
+  "skyfield==1.55",
+  "jplephem==2.24",
+  "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+sources = ["pypdf>=4"]
+
+[tool.setuptools]
+packages = ["bm45745"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
